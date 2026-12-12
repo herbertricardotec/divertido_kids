@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { RefreshCw, Home } from 'lucide-react';
 import Confetti from './Confetti';
-import { ASSETS_3D, Asset3D, Star3D } from './Visual3D';
+import { Star3D } from './Visual3D';
+import Trophy3D from './Trophy3D';
 import { playPopSound, playVictoryFanfare } from '../services/soundEffects';
 import { speakText } from '../services/geminiService';
 
@@ -41,14 +42,9 @@ const Result: React.FC<ResultProps> = ({ score, totalRounds, onPlayAgain, onHome
       <Confetti />
 
       <div className="clay-card animate-jelly-pop z-10 w-full max-w-xl rounded-[2rem] sm:rounded-[2.5rem] px-5 py-6 sm:px-10 sm:py-10 text-center flex flex-col items-center">
-        {/* 3D Golden Trophy Illustration */}
-        <div className="w-32 h-32 sm:w-44 sm:h-44 md:w-48 md:h-48 mb-2 sm:mb-3 animate-trophy-bounce">
-          <Asset3D
-            src={ASSETS_3D.trophyStars}
-            alt="Troféu dourado 3D com estrelas brilhantes"
-            className="w-full h-full"
-            fallbackLabel="Troféu"
-          />
+        {/* Real-time Interactive 3D Golden Trophy (transparent background) */}
+        <div className="w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 -mt-2 mb-1 sm:mb-2">
+          <Trophy3D score={score} totalRounds={totalRounds} className="w-full h-full" />
         </div>
 
         <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-slate-800 mb-4 sm:mb-5 text-balance leading-tight">
