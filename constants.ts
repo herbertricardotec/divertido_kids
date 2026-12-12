@@ -75,11 +75,16 @@ export const ANIMALS_DATA: GameItem[] = [
 ];
 
 export const NUMBERS_DATA: GameItem[] = [
+  { id: '0', label: 'Número 0', article: 'o', emoji: '0️⃣', accentHex: '#64748B' },
   { id: '1', label: 'Número 1', article: 'o', emoji: '1️⃣', accentHex: '#EF352E' },
   { id: '2', label: 'Número 2', article: 'o', emoji: '2️⃣', accentHex: '#0EA5E9' },
   { id: '3', label: 'Número 3', article: 'o', emoji: '3️⃣', accentHex: '#F59E0B' },
   { id: '4', label: 'Número 4', article: 'o', emoji: '4️⃣', accentHex: '#10B981' },
   { id: '5', label: 'Número 5', article: 'o', emoji: '5️⃣', accentHex: '#9333EA' },
+  { id: '6', label: 'Número 6', article: 'o', emoji: '6️⃣', accentHex: '#EC4899' },
+  { id: '7', label: 'Número 7', article: 'o', emoji: '7️⃣', accentHex: '#14B8A6' },
+  { id: '8', label: 'Número 8', article: 'o', emoji: '8️⃣', accentHex: '#F97316' },
+  { id: '9', label: 'Número 9', article: 'o', emoji: '9️⃣', accentHex: '#6366F1' },
 ];
 
 export const GAME_CONFIG = {

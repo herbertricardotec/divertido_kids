@@ -42,7 +42,7 @@ const MODE_CARDS: ModeCardConfig[] = [
   {
     mode: GameMode.NUMBERS,
     title: 'Números',
-    subtitle: 'Conte estrelas de 1 a 5',
+    subtitle: 'Conte de 0 a 9',
     image: ASSETS_3D.modeNumbers,
     imageAlt: 'Números 3D coloridos 1, 2 e 3 com estrela dourada',
     buttonClass: 'btn-3d-amber',

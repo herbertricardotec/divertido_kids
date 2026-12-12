@@ -77,7 +77,8 @@ const Game: React.FC<GameProps> = ({ mode, onEndGame, onBack, isMuted, onToggleM
     prevTargetIdRef.current = target.id;
 
     const otherItems = data.filter((item) => item.id !== target.id);
-    const maxAllowed = Math.min(GAME_CONFIG.MAX_OPTIONS, data.length);
+    const maxForMode = mode === GameMode.NUMBERS ? 4 : GAME_CONFIG.MAX_OPTIONS;
+    const maxAllowed = Math.min(maxForMode, data.length);
     const minAllowed = Math.min(GAME_CONFIG.MIN_OPTIONS, maxAllowed);
     const numOptions =
       Math.floor(Math.random() * (maxAllowed - minAllowed + 1)) + minAllowed;
@@ -87,7 +88,7 @@ const Game: React.FC<GameProps> = ({ mode, onEndGame, onBack, isMuted, onToggleM
     const options = [target, ...distractors].sort(() => 0.5 - Math.random());
 
     return { target, options };
-  }, [data]);
+  }, [data, mode]);
 
   useEffect(() => {
     let cancelled = false;
@@ -406,9 +407,9 @@ const Game: React.FC<GameProps> = ({ mode, onEndGame, onBack, isMuted, onToggleM
                 disabled={isProcessing}
                 aria-label={item.label}
                 className={`
-                  relative rounded-[1.5rem] sm:rounded-[2rem] p-2.5 sm:p-5 md:p-6
+                  relative rounded-[1.5rem] sm:rounded-[2rem] p-3 sm:p-5 md:p-6
                   w-full h-full min-h-[104px]
-                  flex flex-col items-center justify-center gap-1 sm:gap-2 cursor-pointer
+                  flex flex-col items-center justify-center ${mode === GameMode.NUMBERS ? 'gap-2 sm:gap-3' : 'gap-1 sm:gap-2'} cursor-pointer
                   focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-400
                   ${baseTileClass}
                   ${isShaking ? 'animate-shake-gentle ring-4 ring-amber-400' : ''}

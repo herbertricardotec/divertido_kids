@@ -568,24 +568,32 @@ export const AnimalToy3D: React.FC<{ animalId: string }> = ({ animalId }) => {
   }
 };
 
-/* Chunky 3D Extruded Toy Number with Counting Stars underneath */
+/* Chunky 3D Extruded Toy Number (0 to 9) with generously spaced Counting Stars underneath */
 export const NumberToy3D: React.FC<{ numId: string }> = ({ numId }) => {
-  const count = Math.max(1, Math.min(5, parseInt(numId, 10) || 1));
+  const parsed = parseInt(numId, 10);
+  const count = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(9, parsed));
 
   const styles: Record<string, { top: string; bottom: string; edge: string; glow: string }> = {
+    '0': { top: '#94A3B8', bottom: '#475569', edge: '#334155', glow: 'rgba(71,85,105,0.28)' },
     '1': { top: '#FF6B63', bottom: '#E62A24', edge: '#A61714', glow: 'rgba(239,53,46,0.28)' },
     '2': { top: '#58CCFF', bottom: '#0284C7', edge: '#075985', glow: 'rgba(14,165,233,0.28)' },
     '3': { top: '#FFD54F', bottom: '#F97316', edge: '#B44709', glow: 'rgba(249,115,22,0.28)' },
     '4': { top: '#4AE39F', bottom: '#059669', edge: '#065F46', glow: 'rgba(16,185,129,0.28)' },
     '5': { top: '#C78BFF', bottom: '#7E22CE', edge: '#581C87', glow: 'rgba(147,51,234,0.28)' },
+    '6': { top: '#F472B6', bottom: '#DB2777', edge: '#9D174D', glow: 'rgba(219,39,119,0.28)' },
+    '7': { top: '#2DD4BF', bottom: '#0D9488', edge: '#115E59', glow: 'rgba(13,148,136,0.28)' },
+    '8': { top: '#FDBA74', bottom: '#EA580C', edge: '#9A3412', glow: 'rgba(234,88,12,0.28)' },
+    '9': { top: '#818CF8', bottom: '#4F46E5', edge: '#3730A3', glow: 'rgba(79,70,229,0.28)' },
   };
 
   const s = styles[numId] || styles['1'];
+  const topRowCount = count > 5 ? Math.ceil(count / 2) : count;
+  const bottomRowCount = count > 5 ? count - topRowCount : 0;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 select-none animate-float-toy">
+    <div className="flex flex-col items-center justify-center select-none animate-float-toy w-full">
       <div
-        className="relative flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl sm:rounded-3xl font-display font-bold text-4xl sm:text-6xl md:text-7xl text-white"
+        className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl sm:rounded-3xl font-display font-bold text-4xl sm:text-6xl md:text-7xl text-white"
         style={{
           background: `linear-gradient(170deg, ${s.top} 0%, ${s.bottom} 100%)`,
           boxShadow: `inset 0 4px 8px rgba(255,255,255,0.52), inset 0 -4px 7px rgba(0,0,0,0.18), 0 6px 0 ${s.edge}, 0 10px 18px ${s.glow}`,
@@ -599,11 +607,30 @@ export const NumberToy3D: React.FC<{ numId: string }> = ({ numId }) => {
           }}
         />
       </div>
-      {/* Counting 3D golden stars so 3-5 year olds visually count along */}
-      <div className="flex items-center justify-center gap-0.5 sm:gap-1" aria-hidden="true">
-        {Array.from({ length: count }).map((_, idx) => (
-          <Star3D key={idx} filled size={18} className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
-        ))}
+
+      {/* Generously spaced counting 3D golden stars area below the number */}
+      <div
+        className="mt-3.5 sm:mt-5 mb-1 min-h-[44px] sm:min-h-[56px] flex flex-col items-center justify-center gap-1.5 sm:gap-2"
+        aria-hidden="true"
+      >
+        {count === 0 ? (
+          <span className="w-8 h-1.5 rounded-full bg-slate-200/90" />
+        ) : (
+          <>
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+              {Array.from({ length: topRowCount }).map((_, idx) => (
+                <Star3D key={`top-${idx}`} filled size={22} className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
+              ))}
+            </div>
+            {bottomRowCount > 0 && (
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                {Array.from({ length: bottomRowCount }).map((_, idx) => (
+                  <Star3D key={`bot-${idx}`} filled size={22} className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
+                ))}
+              </div>
+            )}
+          </>
+        )}
       </div>
     </div>
   );
